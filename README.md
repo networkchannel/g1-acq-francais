@@ -32,13 +32,27 @@ La version **v7.13.0-fr.1** propose les cinq modèles suivants. Cliquez sur **Ap
 
 Installez **[Shadowrocket](https://apps.apple.com/app/shadowrocket/id932747118)** depuis l’App Store. Le nom chinois « petite fusée » employé dans le dépôt d’origine désigne cette application.
 
-### Étape 2 : configurer un serveur
+### Étape 2 : préparer la connexion dans Shadowrocket
 
-1. Ouvrez Shadowrocket et ajoutez votre serveur, ou importez votre lien d’abonnement.
-2. Sélectionnez un serveur fonctionnel et activez la connexion depuis l’écran d’accueil.
-3. Terminez l’ajout de la configuration VPN dans iOS et vérifiez que la connexion fonctionne.
+**Le but est d’activer Shadowrocket sur l’iPhone. Vous n’avez pas à créer un serveur Google ni à héberger ce programme.**
 
-Gardez Shadowrocket connecté pendant l’installation, l’ouverture de la page de gestion des SKU et la consultation des offres dans l’application Google.
+Le guide d’origine suppose que Shadowrocket dispose déjà d’une connexion proxy fonctionnelle. Un **serveur proxy** est une connexion enregistrée dans l’application, avec une adresse, un port et des paramètres d’accès. Un **lien d’abonnement proxy** permet d’importer une liste de ces connexions. Il ne s’agit pas de l’abonnement Google One ni du lien du module G1 fourni à l’étape 4.
+
+**Si vous utilisez déjà Shadowrocket :**
+
+1. Ouvrez son écran **Accueil** et sélectionnez votre connexion habituelle.
+2. Activez l’interrupteur de connexion. Lors de la première activation, iOS peut demander l’autorisation d’ajouter une configuration VPN : acceptez pour permettre à Shadowrocket de fonctionner.
+3. Vérifiez que vous pouvez toujours ouvrir une page Google, puis passez à l’étape 3. Inutile d’ajouter un autre serveur.
+
+**Si vous venez d’installer Shadowrocket :**
+
+- Si vous avez un **lien d’abonnement proxy**, importez-le depuis l’ajout de connexion de Shadowrocket. Si vous avez plutôt une **adresse, un port et des identifiants**, ajoutez une connexion avec les paramètres fournis par votre service.
+- Sélectionnez ensuite la connexion importée et activez l’interrupteur de l’écran **Accueil**, comme ci-dessus.
+- Si vous n’avez aucune de ces informations, cette partie du guide d’origine suppose un prérequis que vous n’avez pas encore. Le dépôt G1 ne fournit pas de serveur ni de lien d’abonnement proxy. La [fiche officielle de Shadowrocket](https://apps.apple.com/app/shadowrocket/id932747118) précise que l’application n’inclut pas de service proxy ni de ressources serveur.
+
+**À retenir :** la connexion Shadowrocket fait circuler le trafic de l’iPhone ; le **module G1**, installé à l’étape 4, contient les scripts de ce projet. Installer le module ne crée pas une connexion proxy. Gardez Shadowrocket activé pendant l’ouverture du rapport et la consultation des offres dans l’application Google.
+
+<a id="configuration-https"></a>
 
 ### Étape 3 : activer le déchiffrement HTTPS, installer le certificat et lui faire confiance
 
@@ -50,7 +64,11 @@ Gardez Shadowrocket connecté pendant l’installation, l’ouverture de la page
 
 **Le point d’entrée est le bouton ⓘ à droite de la configuration actuelle, encadré en rouge ci-dessous :**
 
-![Dans l’onglet Configuration de Shadowrocket, toucher ⓘ à droite de la configuration actuelle](docs-config-entry-example.png)
+<p align="center">
+  <img src="docs-config-entry-example.png" alt="Capture traduite en français : onglet Configuration de Shadowrocket, avec le bouton d’information de la configuration actuelle encadré en rouge" width="420">
+</p>
+
+*Illustration traduite de la capture d’origine. Touchez le bouton ⓘ encadré, à droite du fichier de configuration ; cet écran ne sert pas à ajouter un serveur proxy.*
 
 ### Étape 4 : installer le module de ce projet
 
@@ -85,6 +103,14 @@ https://one.google.com/g1-sku-report
 6. Depuis l’offre correspondante, ouvrez le parcours d’abonnement et vérifiez le produit, le prix et la période renvoyés par l’App Store.
 
 **Appliquer un modèle enregistre d’abord la configuration locale. Les nouvelles règles sont lues lors de la prochaine réponse correspondante d’une page d’offres.** Quittez puis rouvrez une page déjà affichée. Les compteurs du rapport décrivent les remplacements de texte dans les réponses HTTP ; vérifiez séparément l’écran d’achat et les avantages du compte sur le téléphone.
+
+**Exemple d’écran d’offres Ultra, traduit en français :**
+
+<p align="center">
+  <img src="docs-ultra-plans-example.png" alt="Capture traduite en français : offres Google One Ultra de 20 To et 30 To, avec le bouton Souscrire à cette offre encadré sur la carte 20 To" width="420">
+</p>
+
+*Cette capture d’origine présente des prix en dollars taïwanais (NT$). Elle sert à repérer les cartes d’offres et le bouton de souscription ; elle n’illustre pas un prix garanti par le module. Les textes ont été traduits avec imagegen, et les montants ainsi que les repères rouges ont été conservés.*
 
 ## Changer de modèle et gérer les correspondances manuelles
 

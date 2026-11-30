@@ -41,6 +41,8 @@ Dans les quatre modules, le script `http-request` du rapport conserve `requires-
 
 Pour traiter les réponses HTTPS, activez le déchiffrement dans la configuration utilisée et approuvez le certificat.
 
+**Connexion, configuration et module sont trois éléments différents :** la connexion proxy se sélectionne sur l’écran d’accueil de Shadowrocket ; le fichier de configuration contient les réglages de traitement du trafic ; le module G1 ajoute les scripts à cette configuration. Le guide d’origine suppose une connexion Shadowrocket déjà fonctionnelle. Si l’expression « ajouter votre serveur » n’est pas claire, consultez d’abord l’[étape 2 du README](../README.md#étape-2--préparer-la-connexion-dans-shadowrocket), qui distingue connexion existante, import d’un abonnement proxy et absence de paramètres. Un abonnement proxy n’est pas un abonnement Google One.
+
 1. Activez uniquement **G1 ACQ — Gestion des SKU** à l’adresse de la section 1. Depuis une ancienne version, désactivez d’abord l’ancien module et installez le nouveau lien. Gardez le VPN Shadowrocket connecté.
 2. Ouvrez **Configuration → bouton ⓘ à droite de la configuration utilisée → Déchiffrement HTTPS** (HTTPS Decryption), puis activez le déchiffrement.
 3. Réutilisez un certificat Shadowrocket fonctionnel déjà approuvé. Sinon, générez et installez le certificat depuis cet écran, puis terminez l’installation du profil dans iOS, sous **Réglages → Général → VPN et gestion de l’appareil**.
@@ -48,7 +50,21 @@ Pour traiter les réponses HTTPS, activez le déchiffrement dans la configuratio
 5. Vérifiez la présence de `one.google.com` dans la **liste hostname du déchiffrement HTTPS** de la configuration actuelle. Le module ajoute ce domaine avec `%APPEND%`. Il s’agit de la liste de déchiffrement HTTPS, pas de DNS Hosts.
 6. Après activation ou désactivation d’un module, mise à jour ou modification du déchiffrement, reconnectez Shadowrocket, puis rouvrez les offres de l’application Google.
 
-La [capture du point d’entrée de configuration](../docs-config-entry-example.png) et les [étapes d’installation du README](../README.md#étape-1--installer-shadowrocket) montrent l’accès par ⓘ à droite de la configuration actuelle. La [capture des offres Ultra](../docs-ultra-plans-example.png) illustre l’entrée 20 To. Les illustrations sont des traductions des captures d’origine réalisées avec imagegen ; les prix et les repères sont conservés. Elles ne constituent pas de nouveaux relevés sur appareil. Le `hostname` MITM couvre tout le domaine `one.google.com` ; les URL décrites ci-dessous limitent ce que les scripts lisent et réécrivent.
+**Capture traduite : le bouton ⓘ encadré ouvre les réglages de la configuration actuelle.**
+
+<p align="center">
+  <img src="../docs-config-entry-example.png" alt="Capture traduite de Shadowrocket : bouton d’information de la configuration actuelle encadré en rouge" width="420">
+</p>
+
+Les [étapes du README](../README.md#configuration-https) détaillent cet accès. Le `hostname` MITM couvre tout le domaine `one.google.com` ; les URL décrites ci-dessous limitent ce que les scripts lisent et réécrivent.
+
+**Capture traduite : exemple des offres Ultra et de l’entrée 20 To.**
+
+<p align="center">
+  <img src="../docs-ultra-plans-example.png" alt="Capture traduite des offres Ultra 20 To et 30 To : le bouton Souscrire à cette offre de la carte 20 To est encadré en rouge" width="420">
+</p>
+
+Les illustrations sont des traductions des captures d’origine réalisées avec imagegen ; les prix en dollars taïwanais (NT$) et les repères rouges sont conservés. Elles servent à repérer les écrans et ne constituent ni de nouveaux relevés sur appareil ni une garantie de prix.
 
 ## 3. Parcourir les offres et collecter passivement les SKU d’origine
 
